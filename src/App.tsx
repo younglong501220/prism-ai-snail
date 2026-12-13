@@ -1155,7 +1155,7 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-[#0b0813] text-slate-100">
       {/* Top Bar Contract: 3 Zones (Brand Wordmark — Nav Links — Primary Actions) */}
-      <header className="flex items-center justify-between px-6 py-3.5 border-b border-purple-500/20 bg-[#0d0b18]/90 backdrop-blur-md sticky top-0 z-30">
+      <header className="flex items-center justify-between px-6 py-3.5 border-b border-purple-500/20 bg-[#0d0b18]/90 backdrop-blur-md sticky top-0 z-30 flex-wrap gap-y-2">
         <a
           href="#arena"
           onClick={(e) => {
@@ -1200,7 +1200,7 @@ export default function App() {
           </button>
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 flex-wrap">
           <button
             onClick={toggleSound}
             title={soundEnabled ? '關閉音效' : '開啟音效'}
@@ -1381,7 +1381,7 @@ export default function App() {
                     踩上黃色 SpeedPad 可使水平速度加倍，按 Shift 鍵可觸發短程空間扭曲衝刺（Dash）。
                     善用這兩種機制讓 Prism 的物理模擬落空！
                   </p>
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3 flex-wrap">
                     <button
                       onClick={() => setGameState('PLAYING')}
                       className="px-5 py-2.5 text-sm font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950 rounded-lg transition-colors whitespace-nowrap"
@@ -1437,7 +1437,7 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3 flex-wrap">
                     <button
                       onClick={handleFullRestart}
                       className="px-6 py-2.5 text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-lg transition-colors whitespace-nowrap"
