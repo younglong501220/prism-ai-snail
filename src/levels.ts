@@ -30,7 +30,7 @@ export interface LevelConfig {
   platforms: Platform[];
   spikes?: SpikeZone[];
   speedPads?: SpeedPad[];
-  squidQuotes: string[];
+  prismQuotes: string[];
 }
 
 export const LEVELS: LevelConfig[] = [
@@ -38,7 +38,7 @@ export const LEVELS: LevelConfig[] = [
     id: 1,
     name: '01. 預判入門與加速板',
     subtitle: 'SpeedPad 超頻加速與基礎物理預測',
-    tacticalHint: '踩上黃色 SpeedPad 獲得雙倍狂暴極速，誘使 Squid 鎖定遙遠前方，再按 Shift 衝刺反折！',
+    tacticalHint: '踩上黃色 SpeedPad 獲得雙倍狂暴極速，誘使 Prism 鎖定遙遠前方，再按 Shift 衝刺反折！',
     spawn: { x: 80, y: 440 },
     goal: { x: 880, y: 440, w: 40, h: 50 },
     platforms: [
@@ -51,7 +51,7 @@ export const LEVELS: LevelConfig[] = [
       { x: 300, y: 482, w: 100, h: 8, direction: 1 },
       { x: 480, y: 302, w: 80, h: 8, direction: 1 },
     ],
-    squidQuotes: [
+    prismQuotes: [
       '又一隻送死的蝸牛。',
       '你以為踩了加速板就能超脫我的算力？',
       '動得這麼快，我的未來模擬器反而更容易抓到拋物線！',
@@ -79,7 +79,7 @@ export const LEVELS: LevelConfig[] = [
       { x: 260, y: 412, w: 80, h: 8, direction: 1 },
       { x: 610, y: 252, w: 70, h: 8, direction: 1 },
     ],
-    squidQuotes: [
+    prismQuotes: [
       '你摔下去的概率是 99.8%。',
       '那是什麼瞬間加速？空間畸變扭曲了？！',
       '我已經提前預約了你的骨灰罈。',
@@ -90,7 +90,7 @@ export const LEVELS: LevelConfig[] = [
     id: 3,
     name: '03. 極限迴避與雙向板',
     subtitle: 'Z 字型高空折返與 SpeedPad 極速急煞',
-    tacticalHint: '利用反向 SpeedPad 瞬間反轉動量，讓 Squid 鎖定在空無一物的懸崖上！',
+    tacticalHint: '利用反向 SpeedPad 瞬間反轉動量，讓 Prism 鎖定在空無一物的懸崖上！',
     spawn: { x: 60, y: 460 },
     goal: { x: 860, y: 100, w: 40, h: 50 },
     platforms: [
@@ -108,7 +108,7 @@ export const LEVELS: LevelConfig[] = [
       { x: 460, y: 352, w: 80, h: 8, direction: -1 },
       { x: 490, y: 192, w: 80, h: 8, direction: 1 },
     ],
-    squidQuotes: [
+    prismQuotes: [
       '這是我的終極演算法！',
       '在 SpeedPad 上的假動作？這根本違反牛頓力學！',
       '承認吧，我的雷射已經包夾你了！',
@@ -138,7 +138,7 @@ export const LEVELS: LevelConfig[] = [
       { x: 200, y: 322, w: 75, h: 8, direction: 1 },
       { x: 520, y: 332, w: 75, h: 8, direction: 1 },
     ],
-    squidQuotes: [
+    prismQuotes: [
       '上下夾擊，我看你帶著加速往哪裡閃！',
       '這條光速拋物線就是你的墓誌銘。',
       '可惡，衝刺的短暫無敵位移干擾了我的雷達！',
@@ -146,7 +146,7 @@ export const LEVELS: LevelConfig[] = [
   },
   {
     id: 5,
-    name: '05. Squid 核心審判',
+    name: '05. Prism 核心審判',
     subtitle: '極小落腳點、雙速加速與終極預判對決',
     tacticalHint: 'SpeedPad 與 Dash 必須交替使用！在高速滑行中騙取雷射，再用 Shift 衝入傳送門！',
     spawn: { x: 55, y: 450 },
@@ -166,7 +166,7 @@ export const LEVELS: LevelConfig[] = [
       { x: 470, y: 207, w: 60, h: 8, direction: 1 },
       { x: 755, y: 382, w: 55, h: 8, direction: 1 },
     ],
-    squidQuotes: [
+    prismQuotes: [
       '不可能！你怎麼可能靠加速和衝刺走到這裡？！',
       '超頻模式全開！我要把整個空間都填滿雷射！',
       '別得意，最後一塊 SpeedPad 也有可能是陷阱！',
@@ -174,7 +174,7 @@ export const LEVELS: LevelConfig[] = [
   },
 ];
 
-export const SQUID_BAIT_QUOTES = [
+export const PRISM_BAIT_QUOTES = [
   '什麼？！你利用加速板在半空臨時變向？',
   '該死！那一瞬間的 Shift 衝刺把我的預測騙到外太空了！',
   '這不科學！速度突然翻倍又瞬間煞車？！',
@@ -182,7 +182,7 @@ export const SQUID_BAIT_QUOTES = [
   '滑溜的蝸牛…居然敢用空間扭曲衝刺耍我！',
 ];
 
-export const SQUID_LASER_KILL_QUOTES = [
+export const PRISM_LASER_KILL_QUOTES = [
   '預測命中！就算速度翻倍也逃不出我的矩陣。',
   '精確命中。你直接光速撞進了我的算力裡。',
   '哈哈！衝刺冷卻了吧？我看你還能閃去哪裡！',
@@ -194,7 +194,7 @@ export const STANDALONE_HTML_SOURCE = `<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Squid AI Challenger - Will You Snail Tribute</title>
+    <title>Prism AI Challenger</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -237,7 +237,7 @@ export const STANDALONE_HTML_SOURCE = `<!DOCTYPE html>
     </div>
     <div class="instructions">
         [A / D / 左右鍵] 移動 | [W / 空白鍵 / 上] 跳躍 (可二段跳) | <span class="dash-color">[Shift] 衝刺 (Distortion Dash)</span> | [R] 重生<br>
-        <span class="ai-color">踩上金黃色 SpeedPad 獲得速度翻倍！善用 Dash 空間扭曲騙過 Squid 的預判！</span>
+        <span class="ai-color">踩上金黃色 SpeedPad 獲得速度翻倍！善用 Dash 空間扭曲騙過 Prism 的預判！</span>
     </div>
 
 <script>
@@ -262,7 +262,7 @@ const LEVELS = [
             { x: 300, y: 482, w: 100, h: 8, direction: 1 },
             { x: 480, y: 302, w: 80, h: 8, direction: 1 }
         ],
-        squidQuotes: ["又一隻送死的蝸牛。", "你以為踩了加速板就能超脫我的算力？", "動得這麼快，我的未來模擬器反而更容易抓到拋物線！"]
+        prismQuotes: ["又一隻送死的蝸牛。", "你以為踩了加速板就能超脫我的算力？", "動得這麼快，我的未來模擬器反而更容易抓到拋物線！"]
     },
     {
         spawn: { x: 70, y: 250 },
@@ -281,7 +281,7 @@ const LEVELS = [
             { x: 260, y: 412, w: 80, h: 8, direction: 1 },
             { x: 610, y: 252, w: 70, h: 8, direction: 1 }
         ],
-        squidQuotes: ["你摔下去的概率是 99.8%。", "那是什麼瞬間加速？空間畸變扭曲了？！", "別狂按 Shift 了，小心排氣管爆炸！"]
+        prismQuotes: ["你摔下去的概率是 99.8%。", "那是什麼瞬間加速？空間畸變扭曲了？！", "別狂按 Shift 了，小心排氣管爆炸！"]
     },
     {
         spawn: { x: 60, y: 460 },
@@ -301,7 +301,7 @@ const LEVELS = [
             { x: 460, y: 352, w: 80, h: 8, direction: -1 },
             { x: 490, y: 192, w: 80, h: 8, direction: 1 }
         ],
-        squidQuotes: ["這是我的終極演算法！", "在 SpeedPad 上的假動作？違反牛頓力學！", "連微型曲率衝刺都救不了你！"]
+        prismQuotes: ["這是我的終極演算法！", "在 SpeedPad 上的假動作？違反牛頓力學！", "連微型曲率衝刺都救不了你！"]
     }
 ];
 
@@ -340,7 +340,7 @@ const player = {
     }
 };
 
-const squid = {
+const prism = {
     x: 480, y: 60,
     eyeTargetX: 480, eyeTargetY: 60,
     expression: 'smug',
@@ -399,8 +399,8 @@ const squid = {
                 } else if (dist <= 130) {
                     baitScore++;
                     if (Math.random() < 0.4) {
-                        squid.say("可惡！居然利用瞬間變向騙過了我！");
-                        squid.expression = 'angry';
+                        prism.say("可惡！居然利用瞬間變向騙過了我！");
+                        prism.expression = 'angry';
                     }
                 }
                 this.traps.splice(i, 1);
@@ -533,9 +533,9 @@ function killPlayer(mockQuote) {
     deathCount++;
     screenShake = 12;
     for (let i = 0; i < 35; i++) particles.push(new Particle(player.x + player.w/2, player.y + player.h/2, '#00ffff'));
-    squid.say(mockQuote || "精確命中。你毫無勝算。");
-    squid.expression = 'laugh';
-    squid.traps = [];
+    prism.say(mockQuote || "精確命中。你毫無勝算。");
+    prism.expression = 'laugh';
+    prism.traps = [];
     player.reset(LEVELS[currentLevelIdx]);
 }
 
@@ -547,8 +547,8 @@ function nextLevel() {
     }
     const lvl = LEVELS[currentLevelIdx];
     player.reset(lvl);
-    squid.traps = [];
-    squid.say(lvl.squidQuotes[Math.floor(Math.random() * lvl.squidQuotes.length)]);
+    prism.traps = [];
+    prism.say(lvl.prismQuotes[Math.floor(Math.random() * lvl.prismQuotes.length)]);
 }
 
 class Particle {
@@ -586,7 +586,7 @@ function render() {
     ctx.lineWidth = 1;
     for (let x = 0; x < canvas.width; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke(); }
     for (let y = 0; y < canvas.height; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke(); }
-    renderSquidFace();
+    renderPrismFace();
     const lvl = LEVELS[currentLevelIdx];
 
     // Platforms
@@ -644,7 +644,7 @@ function render() {
     ctx.restore();
 
     // Traps
-    for (let trap of squid.traps) {
+    for (let trap of prism.traps) {
         const progress = 1 - (trap.timer / trap.maxTimer);
         ctx.save();
         ctx.strokeStyle = '#ff0055'; ctx.fillStyle = '#ff0055'; ctx.shadowColor = '#ff0055'; ctx.shadowBlur = 10;
@@ -652,7 +652,7 @@ function render() {
         ctx.beginPath(); ctx.arc(trap.x, trap.y, radius, 0, Math.PI * 2); ctx.lineWidth = 2; ctx.stroke();
         ctx.strokeStyle = \`rgba(255, 0, 85, \${0.2 + progress * 0.6})\`;
         ctx.setLineDash([4, 4]);
-        ctx.beginPath(); ctx.moveTo(squid.x, squid.y + 40); ctx.lineTo(trap.x, trap.y); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(prism.x, prism.y + 40); ctx.lineTo(trap.x, trap.y); ctx.stroke();
         ctx.setLineDash([]);
         ctx.beginPath(); ctx.arc(trap.x, trap.y, 4, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
@@ -730,15 +730,15 @@ function render() {
     ctx.restore();
 }
 
-function renderSquidFace() {
+function renderPrismFace() {
     ctx.save();
-    ctx.translate(squid.x, squid.y);
+    ctx.translate(prism.x, prism.y);
     ctx.shadowColor = '#ff0077'; ctx.shadowBlur = 15; ctx.strokeStyle = '#ff0077'; ctx.lineWidth = 3;
     ctx.strokeRect(-50, -30, 100, 60);
-    const eyeRelX = Math.max(-15, Math.min(15, (squid.eyeTargetX - squid.x) * 0.05));
-    const eyeRelY = Math.max(-10, Math.min(10, (squid.eyeTargetY - squid.y) * 0.05));
+    const eyeRelX = Math.max(-15, Math.min(15, (prism.eyeTargetX - prism.x) * 0.05));
+    const eyeRelY = Math.max(-10, Math.min(10, (prism.eyeTargetY - prism.y) * 0.05));
     ctx.fillStyle = '#ff0077';
-    if (squid.expression === 'laugh') {
+    if (prism.expression === 'laugh') {
         ctx.fillRect(-30, -5, 20, 4);
         ctx.fillRect(10, -5, 20, 4);
     } else {
@@ -747,20 +747,20 @@ function renderSquidFace() {
         ctx.arc(20 + eyeRelX, eyeRelY, 8, 0, Math.PI * 2);
         ctx.fill();
     }
-    if (squid.dialogueTimer > 0) {
+    if (prism.dialogueTimer > 0) {
         ctx.font = 'bold 15px Courier New';
         ctx.fillStyle = '#ff5599';
         ctx.textAlign = 'center';
         ctx.shadowColor = '#000';
         ctx.shadowBlur = 4;
-        ctx.fillText(\`Squid: "\${squid.dialogue}"\`, 0, 65);
+        ctx.fillText(\`Prism: "\${prism.dialogue}"\`, 0, 65);
     }
     ctx.restore();
 }
 
 function loop() {
     updatePhysics();
-    squid.update();
+    prism.update();
     render();
     requestAnimationFrame(loop);
 }

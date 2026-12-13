@@ -1,8 +1,5 @@
 {
-  "name": "Squid AI Challenger",
-  "description": "Outsmart a predictive AI that traps your future movements in this intense, physics-based 2D platformer tribute.",
-  "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "name": "棱鏡 AI 挑戰 Prism AI Challenger",
+  "description": "原創平台動作：操控蝸牛閃避會預判你動作的棱鏡 AI 陷阱，利用加速板與衝刺騙過它。",
+  "requestFramePermissions": []
 }

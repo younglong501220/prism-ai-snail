@@ -1,4 +1,4 @@
-// Synthesized Web Audio API Sound Effects for Squid AI Challenger
+// Synthesized Web Audio API Sound Effects for Prism AI Challenger
 
 class SoundManager {
   private ctx: AudioContext | null = null;

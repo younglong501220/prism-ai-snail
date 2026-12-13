@@ -17,8 +17,8 @@ import {
 } from 'lucide-react';
 import {
   LEVELS,
-  SQUID_BAIT_QUOTES,
-  SQUID_LASER_KILL_QUOTES,
+  PRISM_BAIT_QUOTES,
+  PRISM_LASER_KILL_QUOTES,
   STANDALONE_HTML_SOURCE,
 } from './levels';
 import { sound } from './sound';
@@ -78,7 +78,7 @@ export default function App() {
   const [copiedCode, setCopiedCode] = useState<boolean>(false);
   const [dashReady, setDashReady] = useState<boolean>(true);
   const [speedBoostActive, setSpeedBoostActive] = useState<boolean>(false);
-  const [squidMood, setSquidMood] = useState<{
+  const [prismMood, setPrismMood] = useState<{
     expression: string;
     dialogue: string;
   }>({
@@ -118,7 +118,7 @@ export default function App() {
         isBoost?: boolean;
       }[],
     },
-    squid: {
+    prism: {
       x: 480,
       y: 60,
       eyeTargetX: 480,
@@ -191,16 +191,16 @@ export default function App() {
     eng.player.dashTimer = 0;
     eng.player.dashCooldown = 0;
     eng.player.trail = [];
-    eng.squid.traps = [];
+    eng.prism.traps = [];
 
     const quote =
       customQuote ||
-      lvl.squidQuotes[Math.floor(Math.random() * lvl.squidQuotes.length)];
-    eng.squid.dialogue = quote;
-    eng.squid.dialogueTimer = 200;
+      lvl.prismQuotes[Math.floor(Math.random() * lvl.prismQuotes.length)];
+    eng.prism.dialogue = quote;
+    eng.prism.dialogueTimer = 200;
     setLevelIdx(idx);
-    setSquidMood({
-      expression: eng.squid.expression,
+    setPrismMood({
+      expression: eng.prism.expression,
       dialogue: quote,
     });
   }, []);
@@ -250,9 +250,9 @@ export default function App() {
       });
 
       if (Math.random() < 0.25) {
-        eng.squid.dialogue = '居然還有微型空間折疊？！';
-        eng.squid.dialogueTimer = 100;
-        eng.squid.expression = 'focused';
+        eng.prism.dialogue = '居然還有微型空間折疊？！';
+        eng.prism.dialogueTimer = 100;
+        eng.prism.expression = 'focused';
       }
     }
   }, []);
@@ -269,11 +269,11 @@ export default function App() {
         '#00ffff',
         35
       );
-      eng.squid.expression = 'laugh';
+      eng.prism.expression = 'laugh';
       const chosenQuote =
         mockQuote ||
-        SQUID_LASER_KILL_QUOTES[
-          Math.floor(Math.random() * SQUID_LASER_KILL_QUOTES.length)
+        PRISM_LASER_KILL_QUOTES[
+          Math.floor(Math.random() * PRISM_LASER_KILL_QUOTES.length)
         ];
       setDeaths(eng.deathCount);
       resetPlayerToLevel(eng.currentLevelIdx, chosenQuote);
@@ -548,8 +548,8 @@ export default function App() {
         });
         if (p.trail.length > 9) p.trail.shift();
 
-        // 8. Squid AI Update
-        const sq = eng.squid;
+        // 8. Prism AI Update
+        const sq = eng.prism;
         if (sq.dialogueTimer > 0) sq.dialogueTimer--;
 
         sq.eyeTargetX += (p.x + 12 - sq.eyeTargetX) * 0.12;
@@ -659,12 +659,12 @@ export default function App() {
               if (Math.random() < 0.45) {
                 sq.expression = 'angry';
                 const baitLine =
-                  SQUID_BAIT_QUOTES[
-                    Math.floor(Math.random() * SQUID_BAIT_QUOTES.length)
+                  PRISM_BAIT_QUOTES[
+                    Math.floor(Math.random() * PRISM_BAIT_QUOTES.length)
                   ];
                 sq.dialogue = baitLine;
                 sq.dialogueTimer = 150;
-                setSquidMood({
+                setPrismMood({
                   expression: 'angry',
                   dialogue: baitLine,
                 });
@@ -701,7 +701,7 @@ export default function App() {
       const eng = engineRef.current;
       const lvl = LEVELS[eng.currentLevelIdx];
       const p = eng.player;
-      const sq = eng.squid;
+      const sq = eng.prism;
 
       ctx.save();
 
@@ -734,7 +734,7 @@ export default function App() {
         ctx.stroke();
       }
 
-      // 2. Render Squid Face in background
+      // 2. Render Prism Face in background
       ctx.save();
       ctx.translate(sq.x, sq.y);
 
@@ -794,7 +794,7 @@ export default function App() {
         ctx.textAlign = 'center';
         ctx.shadowColor = '#000';
         ctx.shadowBlur = 6;
-        ctx.fillText(`Squid: "${sq.dialogue}"`, 0, 62);
+        ctx.fillText(`Prism: "${sq.dialogue}"`, 0, 62);
       }
       ctx.restore();
 
@@ -1164,7 +1164,7 @@ export default function App() {
           }}
           className="text-lg font-bold tracking-tight text-white font-display whitespace-nowrap"
         >
-          Squid AI Challenger
+          Prism AI Challenger
         </a>
 
         <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
@@ -1379,7 +1379,7 @@ export default function App() {
                   </h2>
                   <p className="text-sm text-slate-300 max-w-md mb-6">
                     踩上黃色 SpeedPad 可使水平速度加倍，按 Shift 鍵可觸發短程空間扭曲衝刺（Dash）。
-                    善用這兩種機制讓 Squid 的物理模擬落空！
+                    善用這兩種機制讓 Prism 的物理模擬落空！
                   </p>
                   <div className="flex items-center gap-3">
                     <button
@@ -1405,10 +1405,10 @@ export default function App() {
                     SIMULATION OVERRIDE · 算力突破成功
                   </p>
                   <h2 className="text-3xl sm:text-4xl font-bold text-white font-display mb-2">
-                    恭喜通關！你擊敗了惡魔 AI Squid
+                    恭喜通關！你擊敗了惡魔 AI Prism
                   </h2>
                   <p className="text-sm text-slate-300 max-w-lg mb-6">
-                    Squid:
+                    Prism:
                     「加速板加上空間扭曲衝刺…區區一隻軟體動物，居然徹底打破了我的物理守恆定律？！」
                   </p>
 
@@ -1584,7 +1584,7 @@ export default function App() {
           <div className="max-w-[960px] mx-auto w-full space-y-6">
             <div className="border-b border-purple-500/20 pb-4">
               <h1 className="text-2xl sm:text-3xl font-bold text-white font-display">
-                Squid 預測演算核心與 SpeedPad / Dash 機制解析
+                Prism 預測演算核心與 SpeedPad / Dash 機制解析
               </h1>
               <p className="text-sm text-slate-300 mt-1">
                 Forward Physics Simulator 配合全新加速板與空間扭曲衝刺，帶來極限高難度心理博弈。
@@ -1602,7 +1602,7 @@ export default function App() {
                 <p className="text-sm text-slate-300 leading-relaxed">
                   踩上發光金黃色 SpeedPad 後，水平速度直接翻倍為{' '}
                   <code className="text-amber-300">10.4 px/frame</code>
-                  。由於 Squid 的物理推演引擎實時追蹤你的速度，它會預測出跨越半個螢幕的遠端落點——這為你提供了超遠距離誘餌騙招的完美契機！
+                  。由於 Prism 的物理推演引擎實時追蹤你的速度，它會預測出跨越半個螢幕的遠端落點——這為你提供了超遠距離誘餌騙招的完美契機！
                 </p>
               </div>
 
@@ -1625,7 +1625,7 @@ export default function App() {
                   03. 前推物理演算 (40～60 幀推演)
                 </h3>
                 <p className="text-sm text-slate-300 leading-relaxed">
-                  Squid 在後台複製你的重力加速度（0.55）、當前動量與地形碰撞，在 0.8
+                  Prism 在後台複製你的重力加速度（0.55）、當前動量與地形碰撞，在 0.8
                   秒前預判你的著地點。只有在看到鎖定紅圈時進行緊急二段跳或反向 Dash，才能成功騙過 AI！
                 </p>
               </div>
@@ -1635,9 +1635,9 @@ export default function App() {
                   04. 毒舌 AI 動態對話與反制反應
                 </h3>
                 <p className="text-sm text-slate-300 leading-relaxed">
-                  當你利用 SpeedPad 或 Dash 成功閃開雷射時，Squid 會出現憤怒表情並給出專屬嘲弄破防對話：
+                  當你利用 SpeedPad 或 Dash 成功閃開雷射時，Prism 會出現憤怒表情並給出專屬嘲弄破防對話：
                   <span className="text-rose-300 italic block mt-1">
-                    「{squidMood.dialogue}」
+                    「{prismMood.dialogue}」
                   </span>
                 </p>
               </div>
